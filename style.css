@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Globe */
+#globe-container {
+    width: 100%;
+    height: 460px;
+    background: #000;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* City card */
+.city-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.city-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+                0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Clock */
+.local-time {
+    font-size: 3.8rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+}
+
+/* City layout */
+.city-card-inner {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.city-flag {
+    font-size: 2.5rem;
+}
+
+.city-info {
+    flex: 1;
+}
+
+.city-name {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.city-country {
+    color: #a1a1aa;
+    font-size: 0.875rem;
+}
+
+.city-time {
+    font-family: monospace;
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+/* Popup */
+.city-popup {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #18181b;
+    border: 1px solid #38bdf8;
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 280px;
+    z-index: 50;
+}
+
+.popup-content {
+    display: flex;
+    gap: 1rem;
+}
+
+.popup-flag {
+    font-size: 3rem;
+}
+
+.popup-city-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.popup-country {
+    color: #a1a1aa;
+}
+
+.popup-time {
+    font-family: monospace;
+    font-size: 2rem;
+    color: #34d399;
+}
+
+.popup-close-btn {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a1a1aa;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.popup-close-btn:hover {
+    color: white;
+}

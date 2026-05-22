@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>🌍 World Timer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body class="bg-zinc-950 text-white min-h-screen pb-12">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="flex justify-between items-center py-8 border-b border-zinc-800">
+
+            <div class="flex items-center gap-4">
+
+                <div class="w-12 h-12 bg-gradient-to-br from-sky-500 to-indigo-600 rounded-2xl flex items-center justify-center text-3xl shadow-2xl">
+                    🌍
+                </div>
+
+                <div>
+                    <h1 class="text-4xl font-bold tracking-tight">WORLD TIME</h1>
+                    <p class="text-zinc-400">3D Earth • Click markers</p>
+                </div>
+
+            </div>
+
+            <div class="text-right">
+
+                <p class="text-xs uppercase tracking-widest text-zinc-500">
+                    JOHANNESBURG • LIVE
+                </p>
+
+                <div id="local-time" class="local-time font-mono text-emerald-400">00:00:00</div>
+                <p id="local-date" class="text-sm text-zinc-400"></p>
+
+            </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-10">
+
+            <div class="lg:col-span-5">
+
+                <div class="bg-zinc-900 rounded-3xl p-6 border border-zinc-800">
+
+                    <div class="flex justify-between mb-6">
+
+                        <h2 class="text-xl font-semibold">Interactive 3D Earth</h2>
+
+                        <div class="px-4 py-1.5 bg-emerald-900 text-emerald-300 text-xs rounded-full flex items-center gap-2">
+                            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                            LIVE
+                        </div>
+
+                    </div>
+
+                    <div id="globe-container"></div>
+
+                    <p class="text-center text-zinc-400 text-sm mt-4">
+                        Drag to rotate • Click red markers
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-7">
+
+                <h2 class="text-2xl font-semibold mb-6">
+                    World Cities
+                    <span class="text-zinc-500"></span>
+                </h2>
+
+                <div id="cities-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Popup -->
+    <div id="city-popup" class="city-popup hidden">
+
+        <div class="popup-content">
+
+            <div id="popup-flag" class="popup-flag"></div>
+
+            <div>
+                <div id="popup-name" class="popup-city-name"></div>
+                <div id="popup-country" class="popup-country"></div>
+                <div id="popup-time" class="popup-time"></div>
+            </div>
+
+        </div>
+
+        <button onclick="closePopup()" class="popup-close-btn">
+            ✕ Close
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
